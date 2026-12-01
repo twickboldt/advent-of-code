@@ -4,10 +4,13 @@ namespace Runner;
 
 public class AdventRunner(IEnumerable<DailyPuzzle> implementations)
 {
-    public async Task Run()
+    public async Task Run(bool limitToCurrentYear)
     {
+        var currentYear = DateTime.Now.Year;
         foreach (var implementation in implementations.OrderByDescending(i => i.Year).ThenByDescending(i => i.Day))
         {
+            if (limitToCurrentYear && implementation.Year != currentYear)
+                break;
             await ExecuteSolver(implementation);
             Console.WriteLine();
         }

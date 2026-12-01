@@ -7,10 +7,14 @@ internal static class Program
 {
     public static async Task Main(string[] args)
     {
+        var limitToCurrentYear = args.Length > 0 &&
+                                 args.Any(a =>
+                                     string.Equals(a, "-limitToCurrentYear", StringComparison.OrdinalIgnoreCase));
+
         var builder = Host.CreateApplicationBuilder(args);
         ConfigureServices(builder.Services);
         var host = builder.Build();
-        await host.Services.GetRequiredService<AdventRunner>().Run();
+        await host.Services.GetRequiredService<AdventRunner>().Run(limitToCurrentYear);
     }
 
     private static void ConfigureServices(IServiceCollection services)
