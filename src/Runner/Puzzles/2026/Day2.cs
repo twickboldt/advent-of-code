@@ -37,18 +37,6 @@ public class Day2 : DailyPuzzle
         return distance;
     }
 
-    private long CalculateTravelDistance(int nextPos, int curPos)
-    {
-        var travelDistance = nextPos - curPos;
-        if (travelDistance <= 0)
-        {
-            travelDistance = _waypoints.Length + travelDistance;
-        }
-
-        return travelDistance;
-    }
-
-    // 205555632 -> too high
     public override long SolvePuzzle2(string[] input)
     {
         long distance = 0;
@@ -57,7 +45,7 @@ public class Day2 : DailyPuzzle
             .ToDictionary(x => x.indexPos, x => x.Count); // key = index, value = count
 
         var groupCount = groups.Count;
-        int currPos = 0;
+        var currPos = 0;
         for (var i = 0; i < groupCount; i++)
         {
             var nextGroup = groups.Select(group => (distance: CalculateTravelDistance(group.Key, currPos), group))
@@ -70,5 +58,16 @@ public class Day2 : DailyPuzzle
         }
 
         return distance;
+    }
+
+    private long CalculateTravelDistance(int nextPos, int curPos)
+    {
+        var travelDistance = nextPos - curPos;
+        if (travelDistance <= 0)
+        {
+            travelDistance = _waypoints.Length + travelDistance;
+        }
+
+        return travelDistance;
     }
 }
