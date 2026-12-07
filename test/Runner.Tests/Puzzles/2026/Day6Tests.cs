@@ -20,6 +20,6 @@ public class Day6Tests
     public void Puzzle1()
     {
         var result = _instance.SolvePuzzle1(Input.Split('\n'));
-        Assert.Equal(6, result);
+        Assert.Equal(6, (long) result);
     }
 }

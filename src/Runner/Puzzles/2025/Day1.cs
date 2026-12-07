@@ -5,7 +5,7 @@ public class Day1 : DailyPuzzle
     public override int Year => 2025;
     public override int Day => 1;
 
-    public override long SolvePuzzle1(string[] input)
+    public override PuzzleResultLong SolvePuzzle1(string[] input)
     {
         var zeroCounter = 0;
         var dial = 50;
@@ -19,10 +19,10 @@ public class Day1 : DailyPuzzle
                 zeroCounter++;
         }
 
-        return zeroCounter;
+        return new PuzzleResultLong(zeroCounter);
     }
 
-    public override long SolvePuzzle2(string[] input)
+    public override PuzzleResultLong SolvePuzzle2(string[] input)
     {
         var zeroCounter = 0;
         var dial = 50;
@@ -47,7 +47,7 @@ public class Day1 : DailyPuzzle
             }
         }
 
-        return zeroCounter;
+        return new PuzzleResultLong(zeroCounter);
     }
 
     private static int ParseDialRotation(string line)

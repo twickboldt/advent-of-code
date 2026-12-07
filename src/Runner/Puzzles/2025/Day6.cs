@@ -5,7 +5,7 @@ public class Day6 : DailyPuzzle
     public override int Year => 2025;
     public override int Day => 6;
 
-    public override long SolvePuzzle1(string[] input)
+    public override PuzzleResultLong SolvePuzzle1(string[] input)
     {
         var columns = new List<List<long>>();
         var result = 0L;
@@ -38,10 +38,10 @@ public class Day6 : DailyPuzzle
             }
         }
 
-        return result;
+        return new PuzzleResultLong(result);
     }
 
-    public override long SolvePuzzle2(string[] input)
+    public override PuzzleResultLong SolvePuzzle2(string[] input)
     {
         var solution = 0L;
         var numberEndIndizes = new List<int>();
@@ -96,6 +96,6 @@ public class Day6 : DailyPuzzle
         // last temporary result is not added but too lazy to fix it in the loop
         solution += currentEndIndexResult;
         
-        return solution;
+        return new PuzzleResultLong(solution);
     }
 }

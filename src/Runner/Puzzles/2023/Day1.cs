@@ -9,7 +9,7 @@ public class Day1 : DailyPuzzle
     public override int Year => 2023;
     public override int Day => 1;
 
-    public override long SolvePuzzle1(string[] input)
+    public override PuzzleResultLong SolvePuzzle1(string[] input)
     {
         var numbers = new List<int>();
         foreach (var line in input)
@@ -37,10 +37,10 @@ public class Day1 : DailyPuzzle
             numbers.Add(lineNumber);
         }
 
-        return numbers.Sum();
+        return new PuzzleResultLong(numbers.Sum());
     }
 
-    public override long SolvePuzzle2(string[] input)
+    public override PuzzleResultLong SolvePuzzle2(string[] input)
     {
         var numberRegex = "\\d|one|two|three|four|five|six|seven|eight|nine";
         var numbers = new List<int>();
@@ -110,6 +110,6 @@ public class Day1 : DailyPuzzle
             numbers.Add(lineNumber);
         }
 
-        return numbers.Sum();
+        return new PuzzleResultLong(numbers.Sum());
     }
 }

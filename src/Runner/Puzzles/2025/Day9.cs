@@ -7,7 +7,7 @@ public class Day9 : DailyPuzzle
     public override int Year => 2025;
     public override int Day => 9;
 
-    public override long SolvePuzzle1(string[] input)
+    public override PuzzleResultLong SolvePuzzle1(string[] input)
     {
         var coordinates = new List<Coordinate2D>();
         var largestArea = 0L;
@@ -26,10 +26,10 @@ public class Day9 : DailyPuzzle
             coordinates.Add(firstPoint);
         }
 
-        return largestArea;
+        return new PuzzleResultLong(largestArea);
     }
 
-    public override long SolvePuzzle2(string[] input)
+    public override PuzzleResultLong SolvePuzzle2(string[] input)
     {
         var coordinates = new List<Coordinate2D>();
         var largestArea = 0L;
@@ -73,6 +73,6 @@ public class Day9 : DailyPuzzle
             }
         }
 
-        return largestArea;
+        return new PuzzleResultLong(largestArea);
     }
 }

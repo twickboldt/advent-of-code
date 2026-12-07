@@ -21,13 +21,13 @@ public class Day9Tests
     public void Puzzle1()
     {
         var result = _instance.SolvePuzzle1(Input.Split('\n'));
-        Assert.Equal(50, result);
+        Assert.Equal(50, (long) result);
     }
 
     [Fact]
     public void Puzzle2()
     {
         var result = _instance.SolvePuzzle2(Input.Split('\n'));
-        Assert.Equal(24, result);
+        Assert.Equal(24, (long) result);
     }
 }

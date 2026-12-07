@@ -8,14 +8,14 @@ public class Day10 : DailyPuzzle
     public override int Year => 2025;
     public override int Day => 10;
 
-    public override long SolvePuzzle1(string[] input)
+    public override PuzzleResultLong SolvePuzzle1(string[] input)
     {
         var machines = input.Select(ParseLine).ToArray();
 
-        return machines.Sum(i => i.FewestButtonsToGoal());
+        return new PuzzleResultLong(machines.Sum(i => i.FewestButtonsToGoal()));
     }
 
-    public override long SolvePuzzle2(string[] input)
+    public override PuzzleResultLong SolvePuzzle2(string[] input)
     {
         // throw new Exception();
         var machines = input.Select(ParseLine).OrderBy(m => m.Size).ToArray();
@@ -34,7 +34,7 @@ public class Day10 : DailyPuzzle
             counter++;
         }
 
-        return sum;
+        return new PuzzleResultLong(sum);
     }
 
     private static Machine ParseLine(string line)

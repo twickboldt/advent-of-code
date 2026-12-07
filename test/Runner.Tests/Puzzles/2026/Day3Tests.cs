@@ -81,7 +81,7 @@ public class Day3Tests
     public void Puzzle1(string input, long expected)
     {
         var result = _instance.SolvePuzzle1(input.Split('\n'));
-        Assert.Equal(expected, result);
+        Assert.Equal(expected, (long) result);
     }
     
     [Theory]
@@ -126,6 +126,6 @@ public class Day3Tests
     public void Puzzle2(string input, long expected)
     {
         var result = _instance.SolvePuzzle2(input.Split('\n'));
-        Assert.Equal(expected, result);
+        Assert.Equal(expected, (long) result);
     }
 }

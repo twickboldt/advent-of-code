@@ -11,7 +11,7 @@ public class Day5Tests
     {
         var input = "[9] [*9] [/2] [1->9] [oct] [bksp]";
         var result = _instance.SolvePuzzle1([input]);
-        Assert.Equal(4268, result);
+        Assert.Equal(4268, (long) result);
     }
 
     [Fact]
@@ -19,7 +19,7 @@ public class Day5Tests
     {
         var input = "[9] [*9] [/2] [1->9] [oct] [bksp]";
         var result = _instance.SolvePuzzle2([input]);
-        Assert.Equal(35332647, result);
+        Assert.Equal(35332647, (long) result);
     }
 
     [Theory]

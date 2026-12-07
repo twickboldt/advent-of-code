@@ -5,9 +5,9 @@ public class Day4 : DailyPuzzle
     public override int Year => 2023;
     public override int Day => 4;
 
-    public override long SolvePuzzle1(string[] input)
+    public override PuzzleResultLong SolvePuzzle1(string[] input)
     {
-        return input.Sum(line =>
+        return new PuzzleResultLong(input.Sum(line =>
         {
             var parts = line.Split(": ");
             var cardId = int.Parse(parts[0][4..].Trim());
@@ -18,10 +18,10 @@ public class Day4 : DailyPuzzle
 
             var card = new Card(cardId, numbers.ToArray(), winningNumbers.ToArray());
             return card.Score();
-        });
+        }));
     }
 
-    public override long SolvePuzzle2(string[] input)
+    public override PuzzleResultLong SolvePuzzle2(string[] input)
     {
         throw new NotImplementedException();
     }

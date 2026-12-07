@@ -14,7 +14,7 @@ public class Day2Tests
     public void Puzzle1(string input, long expected)
     {
         var result = _instance.SolvePuzzle1([input]);
-        Assert.Equal(expected, result);
+        Assert.Equal(expected, (long) result);
     }
 
     [Theory]
@@ -25,6 +25,6 @@ public class Day2Tests
     public void Puzzle2(string input, long expected)
     {
         var result = _instance.SolvePuzzle2([input]);
-        Assert.Equal(expected, result);
+        Assert.Equal(expected, (long) result);
     }
 }

@@ -7,14 +7,14 @@ public class Day2 : DailyPuzzle
 {
     public override int Year => 2023;
     public override int Day => 2;
-    public override long SolvePuzzle1(string[] input)
+    public override PuzzleResultLong SolvePuzzle1(string[] input)
     {
-        return input.Select(ParseGame).Where(game => game.IsValid()).Sum(game => game.Id);
+        return new PuzzleResultLong(input.Select(ParseGame).Where(game => game.IsValid()).Sum(game => game.Id));
     }
 
-    public override long SolvePuzzle2(string[] input)
+    public override PuzzleResultLong SolvePuzzle2(string[] input)
     {
-        return input.Select(ParseGame).Sum(game => game.Power());
+        return new PuzzleResultLong(input.Select(ParseGame).Sum(game => game.Power()));
     }
 
     private static Game ParseGame(string line)

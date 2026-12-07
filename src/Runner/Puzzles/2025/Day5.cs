@@ -7,7 +7,7 @@ public class Day5 : DailyPuzzle
     public override int Year => 2025;
     public override int Day => 5;
 
-    public override long SolvePuzzle1(string[] input)
+    public override PuzzleResultLong SolvePuzzle1(string[] input)
     {
         var freshIngredients = new List<(long, long)>();
 
@@ -39,10 +39,10 @@ public class Day5 : DailyPuzzle
             }
         }
 
-        return freshnessCounter;
+        return new PuzzleResultLong(freshnessCounter);
     }
 
-    public override long SolvePuzzle2(string[] input)
+    public override PuzzleResultLong SolvePuzzle2(string[] input)
     {
         var freshIngredients = new List<Range>();
         foreach (var line in input)
@@ -85,6 +85,6 @@ public class Day5 : DailyPuzzle
             filteredFreshIngredients.Add(freshIngredient);
         }
 
-        return filteredFreshIngredients.Sum(fi => fi.InclusiveCount());
+        return new PuzzleResultLong(filteredFreshIngredients.Sum(fi => fi.InclusiveCount()));
     }
 }

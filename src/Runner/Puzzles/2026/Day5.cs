@@ -8,16 +8,16 @@ public class Day5 : DailyPuzzle
     public override int Day => 5;
     private const int ScreenDisplayLimit = 9999;
 
-    public override long SolvePuzzle1(string[] input)
+    public override PuzzleResultLong SolvePuzzle1(string[] input)
     {
         // input is only one line
         var instructions = Instruction.Parse(input[0]);
         var combinations = Combinations(instructions);
         var numbers = combinations.Select(EvaluateInstructions);
-        return numbers.Distinct().Sum();
+        return new PuzzleResultLong(numbers.Distinct().Sum());
     }
 
-    public override long SolvePuzzle2(string[] input)
+    public override PuzzleResultLong SolvePuzzle2(string[] input)
     {
         // input is only one line
         var instructions = Instruction.Parse(input[0]);
@@ -46,7 +46,7 @@ public class Day5 : DailyPuzzle
             }
         }
         
-        return reachedNumbers.Distinct().Sum();
+        return new PuzzleResultLong(reachedNumbers.Distinct().Sum());
     }
 
     private static int EvaluateInstructions(IReadOnlyList<Instruction> instructions)

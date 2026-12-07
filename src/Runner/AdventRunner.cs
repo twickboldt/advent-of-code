@@ -25,7 +25,7 @@ public class AdventRunner(IEnumerable<DailyPuzzle> implementations)
             sw.Start();
             var result = puzzle.SolvePuzzle1(input);
             sw.Stop();
-            WriteResult(puzzle.Day, 1, result, sw);
+            WriteResult(puzzle.Day, 1, result.FormatAnswer(), sw);
 
             var puzzle2HasDifferentInput = File.Exists($"inputs/{puzzle.Year}/day{puzzle.Day}_{2}.txt");
             sw.Reset();
@@ -34,7 +34,7 @@ public class AdventRunner(IEnumerable<DailyPuzzle> implementations)
             result =
                 puzzle.SolvePuzzle2(input);
             sw.Stop();
-            WriteResult(puzzle.Day, 2, result, sw);
+            WriteResult(puzzle.Day, 2, result.FormatAnswer(), sw);
         }
         catch (Exception e)
         {
@@ -43,7 +43,7 @@ public class AdventRunner(IEnumerable<DailyPuzzle> implementations)
         }
     }
 
-    private static void WriteResult(int dayNumber, int puzzleNumber, long result, Stopwatch sw)
+    private static void WriteResult(int dayNumber, int puzzleNumber, string result, Stopwatch sw)
     {
         var timeString = sw.Elapsed.TotalMicroseconds > 1000
             ? $"{sw.Elapsed.TotalMilliseconds}ms"

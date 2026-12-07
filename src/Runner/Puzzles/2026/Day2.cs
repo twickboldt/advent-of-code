@@ -6,7 +6,7 @@ public class Day2 : DailyPuzzle
     public override int Day => 2;
     private readonly char[] _waypoints = ['r', 'o', 'y', 'g', 'b', 'v'];
 
-    public override long SolvePuzzle1(string[] input)
+    public override PuzzleResultLong SolvePuzzle1(string[] input)
     {
         long distance = 0;
         var curPos = -1;
@@ -34,10 +34,10 @@ public class Day2 : DailyPuzzle
             curPos = nextPos;
         }
 
-        return distance;
+        return new PuzzleResultLong(distance);
     }
 
-    public override long SolvePuzzle2(string[] input)
+    public override PuzzleResultLong SolvePuzzle2(string[] input)
     {
         long distance = 0;
         var groups = input[0].GroupBy(x => x)
@@ -57,7 +57,7 @@ public class Day2 : DailyPuzzle
             currPos = nextGroup.group.Key;
         }
 
-        return distance;
+        return new PuzzleResultLong(distance);
     }
 
     private long CalculateTravelDistance(int nextPos, int curPos)

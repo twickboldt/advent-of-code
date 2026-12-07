@@ -7,7 +7,7 @@ public class Day8 : DailyPuzzle
     public override int Year => 2025;
     public override int Day => 8;
 
-    public override long SolvePuzzle1(string[] input)
+    public override PuzzleResultLong SolvePuzzle1(string[] input)
     {
         const int connectionsToMake = 1000;
 
@@ -74,10 +74,10 @@ public class Day8 : DailyPuzzle
         }
 
         var sortedCircuits = circuits.OrderByDescending(c => c.Count).ToArray();
-        return sortedCircuits[0].Count * sortedCircuits[1].Count * sortedCircuits[2].Count;
+        return new PuzzleResultLong(sortedCircuits[0].Count * sortedCircuits[1].Count * sortedCircuits[2].Count);
     }
 
-    public override long SolvePuzzle2(string[] input)
+    public override PuzzleResultLong SolvePuzzle2(string[] input)
     {
         var coordinates = new List<Coordinate3D>();
         var distances = new List<Distance>();
@@ -135,7 +135,7 @@ public class Day8 : DailyPuzzle
             circuits.Add(newCircuit);
         }
 
-        return ((long)coordinates[lastConnection.IndexCoordinate1].X) * coordinates[lastConnection.IndexCoordinate2].X;
+        return new PuzzleResultLong(((long)coordinates[lastConnection.IndexCoordinate1].X) * coordinates[lastConnection.IndexCoordinate2].X);
     }
 
     private record Distance(int IndexCoordinate1, int IndexCoordinate2, double CoordinateDistance);

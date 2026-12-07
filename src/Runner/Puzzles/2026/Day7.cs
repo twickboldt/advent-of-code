@@ -7,7 +7,7 @@ public class Day7 : DailyPuzzle
     public override int Year => 2026;
     public override int Day => 7;
 
-    public override long SolvePuzzle1(string[] input)
+    public override PuzzleResultString SolvePuzzle1(string[] input)
     {
         var calculatedCoords = new Dictionary<string, Coordinate2D>();
         var betweenQueue = new Queue<(string name, string left, string right)>();
@@ -78,15 +78,14 @@ public class Day7 : DailyPuzzle
             
             if (calculatedCoords.TryGetValue("SHOVEL", out var s))
             {
-                Console.WriteLine($"SHOVEL at: {s}");
-                return -1;
+                return new PuzzleResultString($"{s.X},{s.Y}");
             }
         }
 
-        return -1;
+        throw new ArgumentException($"No result found");
     }
 
-    public override long SolvePuzzle2(string[] input)
+    public override PuzzleResultString SolvePuzzle2(string[] input)
     {
         throw new NotImplementedException();
     }

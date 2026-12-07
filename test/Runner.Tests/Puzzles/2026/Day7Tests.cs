@@ -21,6 +21,6 @@ public class Day7Tests
     public void Puzzle1()
     {
         var result = _instance.SolvePuzzle1(Input.Split('\n'));
-        Assert.Equal(-1, result);
+        Assert.Equal("10185,13797", result.FormatAnswer());
     }
 }

@@ -7,12 +7,12 @@ public class Day4 : DailyPuzzle
     public override int Year => 2025;
     public override int Day => 4;
 
-    public override long SolvePuzzle1(string[] input)
+    public override PuzzleResultLong SolvePuzzle1(string[] input)
     {
-        return GetPaperRollsWithLessThan4Neighbors(PrepareInput(input)).Count;
+        return new PuzzleResultLong(GetPaperRollsWithLessThan4Neighbors(PrepareInput(input)).Count);
     }
 
-    public override long SolvePuzzle2(string[] input)
+    public override PuzzleResultLong SolvePuzzle2(string[] input)
     {
         var solution = 0;
         var preparedInput = PrepareInput(input);
@@ -21,7 +21,7 @@ public class Day4 : DailyPuzzle
             var paperRolls = GetPaperRollsWithLessThan4Neighbors(preparedInput);
             if (paperRolls.Count == 0)
             {
-                return solution;
+                return new PuzzleResultLong(solution);
             }
 
             solution += paperRolls.Count;

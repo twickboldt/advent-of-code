@@ -34,13 +34,13 @@ public class Day1Tests
     public void Puzzle1()
     {
         var result = _instance.SolvePuzzle1(Input.Split('\n'));
-        Assert.Equal(186276, result);
+        Assert.Equal(186276, (long) result);
     }
 
     [Fact]
     public void Puzzle2()
     {
         var result = _instance.SolvePuzzle2(Input.Split('\n'));
-        Assert.Equal(193050, result);
+        Assert.Equal(193050, (long) result);
     }
 }

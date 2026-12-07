@@ -5,7 +5,7 @@ public class Day7 : DailyPuzzle
     public override int Year => 2025;
     public override int Day => 7;
 
-    public override long SolvePuzzle1(string[] input)
+    public override PuzzleResultLong SolvePuzzle1(string[] input)
     {
         var totalColumns = input[0].Length;
         var splitCounter = 0;
@@ -43,10 +43,10 @@ public class Day7 : DailyPuzzle
             }
         }
 
-        return splitCounter;
+        return new PuzzleResultLong(splitCounter);
     }
 
-    public override long SolvePuzzle2(string[] input)
+    public override PuzzleResultLong SolvePuzzle2(string[] input)
     {
         var totalColumns = input[0].Length;
         var timelines = new long[totalColumns];
@@ -73,6 +73,6 @@ public class Day7 : DailyPuzzle
             timelines = newTimelines;
         }
 
-        return timelines.Sum();
+        return new PuzzleResultLong(timelines.Sum());
     }
 }

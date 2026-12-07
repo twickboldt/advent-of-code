@@ -5,7 +5,7 @@ public class Day6 : DailyPuzzle
     public override int Year => 2026;
     public override int Day => 6;
 
-    public override long SolvePuzzle1(string[] input)
+    public override PuzzleResultLong SolvePuzzle1(string[] input)
     {
         var connectedLights = ConnectAllLights(input);
         var edgeLights = connectedLights.Where(light => light.Value.Count == 2).ToArray();
@@ -16,14 +16,14 @@ public class Day6 : DailyPuzzle
             if (edgeLights.All(edgeLight =>
                     ShortestPath(connectedLights, edgeLight.Key, light.Key) == neededDistanceToEdge))
             {
-                return light.Key;
+                return new PuzzleResultLong(light.Key);
             }
         }
         
         throw new Exception("No solution found");
     }
 
-    public override long SolvePuzzle2(string[] input)
+    public override PuzzleResultLong SolvePuzzle2(string[] input)
     {
         throw new NotImplementedException();
     }

@@ -7,14 +7,14 @@ public class Day3 : DailyPuzzle
     public override int Year => 2025;
     public override int Day => 3;
 
-    public override long SolvePuzzle1(string[] input)
+    public override PuzzleResultLong SolvePuzzle1(string[] input)
     {
-        return input.Sum(line => GetJolts(line, 2));
+        return new PuzzleResultLong(input.Sum(line => GetJolts(line, 2)));
     }
 
-    public override long SolvePuzzle2(string[] input)
+    public override PuzzleResultLong SolvePuzzle2(string[] input)
     {
-        return input.Sum(line => GetJolts(line, 12));
+        return new PuzzleResultLong(input.Sum(line => GetJolts(line, 12)));
     }
 
     public static long GetJolts(string line, int numberOfBatteries)

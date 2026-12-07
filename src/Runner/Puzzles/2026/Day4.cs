@@ -5,15 +5,15 @@ public class Day4 : DailyPuzzle
     public override int Year => 2026;
     public override int Day => 4;
 
-    public override long SolvePuzzle1(string[] input)
+    public override PuzzleResultLong SolvePuzzle1(string[] input)
     {
-        return input.Sum(ShortestInstruction);
+        return new PuzzleResultLong(input.Sum(ShortestInstruction));
     }
 
-    public override long SolvePuzzle2(string[] input)
+    public override PuzzleResultLong SolvePuzzle2(string[] input)
     {
         var joinedInput = string.Join("", input);
-        return ShortestInstruction(joinedInput);
+        return new PuzzleResultLong(ShortestInstruction(joinedInput));
     }
 
     private static long ShortestInstruction(string input)

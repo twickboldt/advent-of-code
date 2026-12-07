@@ -27,20 +27,20 @@ public class Day1Tests
     public void Puzzle1()
     {
         var result = _instance.SolvePuzzle1(Input.Split('\n'));
-        Assert.Equal(142, result);
+        Assert.Equal(142, (long) result);
     }
     
     [Fact]
     public void Puzzle2()
     {
         var result = _instance.SolvePuzzle2(Input2.Split('\n'));
-        Assert.Equal(281, result);
+        Assert.Equal(281, (long) result);
     }
     
     [Fact]
     public void Puzzle2_1()
     {
         var result = _instance.SolvePuzzle2(["pxvmbjprllmbfpzjxsvhc5"]);
-        Assert.Equal(55, result);
+        Assert.Equal(55, (long) result);
     }
 }

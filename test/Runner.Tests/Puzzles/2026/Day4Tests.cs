@@ -16,6 +16,6 @@ public class Day4Tests
     public void Puzzle1(string input, long expected)
     {
         var result = _instance.SolvePuzzle1([input]);
-        Assert.Equal(expected, result);
+        Assert.Equal(expected, (long) result);
     }
 }

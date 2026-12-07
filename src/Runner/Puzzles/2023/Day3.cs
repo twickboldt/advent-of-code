@@ -7,18 +7,18 @@ public partial class Day3 : DailyPuzzle
     public override int Year => 2023;
     public override int Day => 3;
 
-    public override long SolvePuzzle1(string[] input)
+    public override PuzzleResultLong SolvePuzzle1(string[] input)
     {
         var (numbers, _) = ParseLines(input, false);
 
-        return numbers.Where(number => number.IsAdjacentToSymbol(input)).Sum(number => number.Value);
+        return new PuzzleResultLong(numbers.Where(number => number.IsAdjacentToSymbol(input)).Sum(number => number.Value));
     }
 
-    public override long SolvePuzzle2(string[] input)
+    public override PuzzleResultLong SolvePuzzle2(string[] input)
     {
         var (numbers, gears) = ParseLines(input, true);
 
-        return gears.Sum(g => g.Ratio(numbers));
+        return new PuzzleResultLong(gears.Sum(g => g.Ratio(numbers)));
     }
 
     private static (List<Number>, List<Gear>) ParseLines(string[] input, bool withGears)

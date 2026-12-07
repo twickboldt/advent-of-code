@@ -6,7 +6,7 @@ public class Day2 : DailyPuzzle
 {
     public override int Year => 2025;
     public override int Day => 2;
-    public override long SolvePuzzle1(string[] input)
+    public override PuzzleResultLong SolvePuzzle1(string[] input)
     {
         var inputLine = input[0];
         long solution = 0;
@@ -32,10 +32,10 @@ public class Day2 : DailyPuzzle
             }
         }
 
-        return solution;
+        return new PuzzleResultLong(solution);
     }
 
-    public override long SolvePuzzle2(string[] input)
+    public override PuzzleResultLong SolvePuzzle2(string[] input)
     {
         var inputLine = input[0];
         long solution = 0;
@@ -70,6 +70,6 @@ public class Day2 : DailyPuzzle
             }
         }
 
-        return solution;
+        return new PuzzleResultLong(solution);
     }
 }

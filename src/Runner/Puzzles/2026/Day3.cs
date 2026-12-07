@@ -7,7 +7,7 @@ public class Day3 : DailyPuzzle
     public override int Year => 2026;
     public override int Day => 3;
 
-    public override long SolvePuzzle1(string[] input)
+    public override PuzzleResultLong SolvePuzzle1(string[] input)
     {
         var grid = ConvertToGrid(input);
         long numberOfSquares = 0;
@@ -22,7 +22,7 @@ public class Day3 : DailyPuzzle
             }
         }
         
-        return numberOfSquares;
+        return new PuzzleResultLong(numberOfSquares);
 
         long NumberOfSquares(int upperLeftTreeIndex, int row, int[] treesBeyond)
         {
@@ -46,7 +46,7 @@ public class Day3 : DailyPuzzle
         }
     }
 
-    public override long SolvePuzzle2(string[] input)
+    public override PuzzleResultLong SolvePuzzle2(string[] input)
     {
         var trees = GetTreeCoordinates(input);
         var squares = new HashSet<Square>();
@@ -70,7 +70,7 @@ public class Day3 : DailyPuzzle
             }
         }
 
-        return squares.Distinct().Count();
+        return new PuzzleResultLong(squares.Distinct().Count());
     }
 
     private static bool[][] ConvertToGrid(string[] input)
