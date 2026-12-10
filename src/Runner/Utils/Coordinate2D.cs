@@ -32,4 +32,13 @@ public record Coordinate2D
     {
         return new Coordinate2D(a.X + b.X, a.Y + b.Y);
     }
+
+    public IEnumerable<Coordinate2D> GetNeighbors()
+    {
+        return
+        [
+            new Coordinate2D(X - 1, Y), new Coordinate2D(X + 1, Y), new Coordinate2D(X, Y - 1),
+            new Coordinate2D(X, Y + 1)
+        ];
+    }
 }
